@@ -3,13 +3,18 @@ import { useEffect, useState } from 'react';
 
 type Theme = 'light' | 'dark';
 
+/** Returns the system-level color scheme preference */
+export const getSystemPreference = (): Theme => {
+  if (typeof window === 'undefined') return 'dark';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
 export const useTheme = () => {
   const [theme, setTheme] = useState<Theme>(() => {
     // try to read from localStorage, fallback to system preference
     const stored = typeof window !== 'undefined' ? localStorage.getItem('theme') : null;
     if (stored === 'light' || stored === 'dark') return stored as Theme;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return prefersDark ? 'dark' : 'light';
+    return getSystemPreference();
   });
 
   useEffect(() => {
@@ -25,5 +30,5 @@ export const useTheme = () => {
   }, [theme]);
 
   const toggle = () => setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
-  return { theme, toggle };
+  return { theme, setTheme, toggle };
 };
