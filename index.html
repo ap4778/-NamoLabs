@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Critical CSS — prevents FOUC and layout shift before JS/CSS loads -->
+    <style>
+      html{font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+      body{background-color:#FAF5EF;color:#1C1C1C;font-family:'Manrope',sans-serif;overflow-x:hidden;margin:0;padding:0}
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      img,video,svg,canvas{max-width:100%;height:auto}
+      .bg-surface-dark{background-color:#0F0F0F}
+      .min-h-\[100dvh\]{min-height:100dvh}
+      .text-canvas{color:#FAF5EF}
+      .text-lime{color:#8FD400}
+      .font-heading{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;line-height:0.92}
+      .font-mono{font-family:'JetBrains Mono',monospace}
+      .font-body{font-family:'Manrope',sans-serif}
+      .overflow-hidden{overflow:hidden}
+      .content-visibility-auto{content-visibility:auto;contain-intrinsic-size:1000px}
+      #root:empty::before{content:'';display:block;min-height:100dvh;background:#FAF5EF}
+    </style>
+
+    <!-- Google Analytics 4 — deferred to idle -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      (function() {
+        var load = function() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-68SS9T60DX';
+          document.head.appendChild(s);
+          s.onload = function() { gtag('config', 'G-68SS9T60DX'); };
+        };
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(load, { timeout: 4000 });
+        } else {
+          setTimeout(load, 3000);
+        }
+      })();
+    </script>
+
+    <!-- Icons & Theme -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Default SEO (overridden per-page by react-helmet-async) -->
+    <title>Namo Labs — Deep-Tech Engineering Firm | Blockchain, AI, Cryptography & Quantum</title>
+    <meta name="description" content="Namo Labs is a deep-tech engineering firm specializing in blockchain, AI/ML, applied cryptography, and quantum computing. Production-grade systems for the frontier of computing." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Namo Labs" />
+    <meta name="keywords" content="deep-tech engineering, blockchain development, AI ML development, post-quantum cryptography, zero-knowledge proofs, smart contract development, quantum computing consulting, cryptographic engineering" />
+
+    <!-- Geo / Language -->
+    <meta name="geo.region" content="IN-TN" />
+    <meta name="geo.placename" content="Chennai, Tamil Nadu, India" />
+    <meta name="language" content="English" />
+
+    <!-- Canonical (base; per-page canonical set by react-helmet-async) -->
+    <link rel="canonical" href="https://www.namolabs.in" />
+    <link rel="alternate" hrefLang="x-default" href="https://www.namolabs.in" />
+    <link rel="alternate" hrefLang="en" href="https://www.namolabs.in" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Namo Labs" />
+    <meta property="og:title" content="Namo Labs — Deep-Tech Engineering Firm | Blockchain, AI, Cryptography & Quantum" />
+    <meta property="og:description" content="Namo Labs is a deep-tech engineering firm specializing in blockchain, AI/ML, applied cryptography, and quantum computing. Production-grade systems for the frontier of computing." />
+    <meta property="og:url" content="https://www.namolabs.in" />
+    <meta property="og:image" content="https://www.namolabs.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Namo Labs — Deep-Tech Engineering" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@namolabs" />
+    <meta name="twitter:creator" content="@namolabs" />
+    <meta name="twitter:title" content="Namo Labs — Deep-Tech Engineering Firm" />
+    <meta name="twitter:description" content="Namo Labs is a deep-tech engineering firm specializing in blockchain, AI/ML, applied cryptography, and quantum computing. Production-grade systems for the frontier." />
+    <meta name="twitter:image" content="https://www.namolabs.in/og-image.png" />
+    <meta name="twitter:image:alt" content="Namo Labs — Deep-Tech Engineering" />
+
+    <!-- DNS Prefetch for performance -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+    <!-- LCP Preload: Logo with fetchpriority for faster LCP -->
+    <link rel="preload" as="image" href="/logo.svg" fetchpriority="high" />
+
+    <!-- Fonts — preconnect first, then load asynchronously to avoid render-blocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;700&display=swap" />
+    </noscript>
+
+    <!-- Speculation Rules: Prerender top navigation paths for instant page transitions -->
+    <!-- Chrome 121+ will silently ignore this on unsupported browsers -->
+    <script type="speculationrules">
+    {
+      "prerender": [{
+        "urls": ["/services", "/about", "/contact", "/products", "/research"]
+      }],
+      "prefetch": [{
+        "urls": [
+          "/services/ai-ml-development",
+          "/services/cryptographic-engineering",
+          "/services/blockchain-web3",
+          "/solutions/zero-knowledge-proof-infrastructure",
+          "/solutions/post-quantum-cryptography-migration"
+        ]
+      }]
+    }
+    </script>
+
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

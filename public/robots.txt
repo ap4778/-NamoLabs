@@ -1,0 +1,50 @@
+# Namo Labs — robots.txt
+# https://www.namolabs.in
+
+# === Standard crawlers ===
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /admin/login
+
+# === Googlebot — explicit allow, no crawl delay (Vercel CDN) ===
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# === AI Crawler Policy ===
+# We ALLOW AI search/browsing agents that produce citations and drive B2B referral traffic.
+# We BLOCK pure training-only crawlers that never produce search citations.
+
+# ALLOW: ChatGPT browsing/search agent (not the training bot)
+User-agent: ChatGPT-User
+Allow: /
+
+# ALLOW: Perplexity search citations
+User-agent: PerplexityBot
+Allow: /
+
+# ALLOW: Claude search/browsing (citations in Claude.ai web search)
+User-agent: ClaudeBot
+Allow: /
+
+# BLOCK: OpenAI training crawler (not the search agent)
+User-agent: GPTBot
+Disallow: /
+
+# BLOCK: Google AI training (Bard/Gemini training data)
+User-agent: Google-Extended
+Disallow: /
+
+# BLOCK: ByteDance scraper (TikTok parent - training only)
+User-agent: Bytespider
+Disallow: /
+
+# BLOCK: Common Crawl (bulk training datasets)
+User-agent: CCBot
+Disallow: /
+
+# === Sitemap ===
+Sitemap: https://www.namolabs.in/sitemap.xml

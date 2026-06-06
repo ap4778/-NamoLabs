@@ -1,0 +1,8 @@
+description: "NamoLabs corporate website built with React, Vite, and Tailwind CSS. The app features contact forms, product previews, and various dynamic GSAP animations."
+
+rules:
+  focus:
+    - description: "Focus on testing the contact form endpoint and input fields for XSS and injection attacks"
+      type: url_path
+      value: "/contact"
+

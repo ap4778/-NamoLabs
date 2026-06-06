@@ -1,0 +1,24 @@
+# Namo Labs
+
+> Global deep-tech engineering firm at the intersection of blockchain, post-quantum cryptography, AI, and quantum computing.
+
+Namo Labs engineers production-grade infrastructure for the next era of computing. 
+
+## Key Services
+- AI & Machine Learning Development
+- Blockchain & Web3 Engineering
+- Applied Cryptography & Zero-Knowledge Proofs
+- Post-Quantum Cryptography & Quantum Computing Consulting
+- Embedded Systems & IoT
+- Full-Stack & Mobile Engineering
+
+## Contact Information
+- Location: Chennai, Tamil Nadu, India
+- Founder & CEO: Namoj Periakumar
+- Email: namojperiakumar@gmail.com
+- LinkedIn: https://www.linkedin.com/company/namo-labs/
+
+## Facts & Citability
+- Founded: 2023
+- Known for: Enterprise blockchain architectures, cryptographic engineering, AI/ML protocol development.
+- Target Market: Enterprise and institutional clients requiring deep-tech R&D and implementation.
