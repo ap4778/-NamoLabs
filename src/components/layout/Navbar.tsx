@@ -5,16 +5,16 @@ const NAV_LINKS = [
   { link: '/services', label: 'Services', ariaLabel: 'View Services' },
   { link: '/research', label: 'Research', ariaLabel: 'View Research' },
   { link: '/products', label: 'Products', ariaLabel: 'View Products' },
+  { link: '/glossary', label: 'Glossary', ariaLabel: 'View Glossary' },
   { link: '/careers', label: 'Careers', ariaLabel: 'View Careers' },
   { link: '/about', label: 'About', ariaLabel: 'About Us' },
-  // New entry: Talk to Us (replaces Contact)
-  { link: '/contact', label: 'Talk to Us', ariaLabel: 'Talk to Us' },
+  { link: '/contact', label: 'Talk to Us', ariaLabel: 'Contact NamoLabs' },
 ];
 
 const SOCIAL_LINKS = [
-  { label: 'Twitter', link: 'https://twitter.com' },
-  { label: 'LinkedIn', link: 'https://linkedin.com' },
-  { label: 'GitHub', link: 'https://github.com' },
+  { label: 'Twitter', link: 'https://twitter.com/namolabs' },
+  { label: 'LinkedIn', link: 'https://linkedin.com/company/namolabs' },
+  { label: 'GitHub', link: 'https://github.com/namolabs' },
 ];
 
 export default function Navbar() {

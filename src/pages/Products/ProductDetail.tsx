@@ -12,16 +12,16 @@ import type { ProductStatus } from '../../data/products'
 
 /* ─── tokens ─── */
 const S = {
-  lime: '#8FD400', limeDark: '#6FB300', limeLight: '#A3E635',
-  limePale: '#F7FEE7', limeFade: '#ECFCCB',
-  amber: '#F59E0B', amberPale: '#FFFBEB',
-  blue: '#3B82F6', violet: '#8B5CF6', rose: '#F43F5E',
-  gray400: '#9CA3AF',
-  bg: '#FAFAFA', bgSubtle: '#F5F5F5', surface: '#FFFFFF',
-  border: '#E8E8E8', borderSub: '#F2F2F2',
-  text: '#0A0A0A', textSub: '#2D2D2D', textMuted: '#666666', textFaint: '#999999',
+  lime: 'var(--color-lime)', limeDark: 'var(--color-lime-dark)', limeLight: '#A3E635',
+  limePale: 'var(--surface-ground)', limeFade: 'rgba(143, 212, 0, 0.12)',
+  amber: 'var(--color-warning)', amberPale: '#FFFBEB',
+  blue: 'var(--accent-aqua)', violet: 'var(--accent-violet)', rose: 'var(--accent-pink)',
+  gray400: 'var(--neutral-300)',
+  bg: 'var(--color-canvas)', bgSubtle: 'var(--surface-raised)', surface: 'var(--surface-card)',
+  border: 'var(--neutral-300)', borderSub: '#F2F2F2',
+  text: 'var(--color-ink)', textSub: 'var(--neutral-700)', textMuted: 'var(--neutral-500)', textFaint: 'var(--neutral-300)',
   r12: 12, r16: 16, r20: 20, r24: 24,
-  black: '#0A0A0A',
+  black: 'var(--color-ink)',
 } as const
 
 const sp = { stiffness: 320, damping: 22 } as const
@@ -51,7 +51,7 @@ function Eye({ children }: { children: React.ReactNode }) {
   return (
     <div className="inline-flex items-center gap-2 mb-4">
       <span className="flex-shrink-0 rounded-full" style={{ width: 6, height: 6, background: S.lime }} />
-      <span className="font-mono font-semibold uppercase" style={{ fontSize: 11, letterSpacing: '0.18em', color: S.limeDark }}>{children}</span>
+      <span className="font-mono font-semibold uppercase" style={{ fontSize: 11, letterSpacing: '0.18em', color: '#8FD400'Dark }}>{children}</span>
     </div>
   )
 }
@@ -106,7 +106,7 @@ function Btn({ to, children, variant = 'primary' }: { to: string; children: Reac
 /* ─── stat box ─── */
 function StatBox({ value, label }: { value: string; label: string }) {
   return (
-    <div style={{ background: S.surface, border: `1px solid ${S.border}`, borderRadius: S.r16, padding: '20px 24px' }}>
+    <div style={{ background: S.surface, border: `1.5px solid ${S.border}`, borderRadius: S.r16, padding: '20px 24px' }}>
       <div className="font-heading font-extrabold" style={{ fontSize: 'clamp(20px,2.8vw,30px)', letterSpacing: '-0.03em', lineHeight: 1, color: S.text }}>{value}</div>
       <div className="font-mono uppercase" style={{ fontSize: 10, letterSpacing: '0.14em', color: S.textFaint, marginTop: 6 }}>{label}</div>
     </div>
@@ -150,7 +150,7 @@ function CapItem({ text, i }: { text: string; i: number }) {
       <span className="flex-shrink-0 font-mono font-medium" style={{ width: 20, fontSize: 10, letterSpacing: '0.1em', color: h ? S.lime : S.textFaint, marginTop: 2, transition: 'color 0.15s' }}>{String(i + 1).padStart(2, '0')}</span>
       <span className="flex-shrink-0 rounded-full" style={{ width: 6, height: 6, marginTop: 5, background: h ? S.lime : 'rgba(143,212,0,0.35)', boxShadow: h ? `0 0 5px ${S.lime}` : 'none', transition: 'background 0.15s,box-shadow 0.15s' }} />
       <span className="flex-1 font-body leading-relaxed" style={{ fontSize: 14, color: h ? S.textSub : S.textMuted, transition: 'color 0.15s' }}>{text}</span>
-      <span style={{ fontSize: 12, color: S.lime, opacity: h ? 1 : 0, transform: h ? 'none' : 'translateX(-6px)', transition: 'opacity 0.15s,transform 0.15s', flexShrink: 0, marginTop: 2 }}>↗</span>
+      <span style={{ fontSize: 12, color: '#8FD400', opacity: h ? 1 : 0, transform: h ? 'none' : 'translateX(-6px)', transition: 'opacity 0.15s,transform 0.15s', flexShrink: 0, marginTop: 2 }}>↗</span>
     </motion.li>
   )
 }
@@ -185,7 +185,7 @@ function MLCard({ idx, title, file, description, color }: { idx: string; title: 
       <div style={{ position: 'absolute', left: 0, top: 14, bottom: 14, width: 3, borderRadius: 2, background: color }} />
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8, marginBottom: 8 }}>
         <span className="font-mono font-bold uppercase" style={{ fontSize: 10, letterSpacing: '0.15em', color }}>{idx}</span>
-        <span className="font-mono" style={{ fontSize: 9.5, color: S.textFaint, background: S.bgSubtle, border: `1px solid ${S.border}`, padding: '2px 8px', borderRadius: 6, whiteSpace: 'nowrap' }}>{file}</span>
+        <span className="font-mono" style={{ fontSize: 9.5, color: S.textFaint, background: S.bgSubtle, border: `1.5px solid ${S.border}`, padding: '2px 8px', borderRadius: 6, whiteSpace: 'nowrap' }}>{file}</span>
       </div>
       <h3 className="font-body font-semibold" style={{ fontSize: 13.5, color: S.text, marginBottom: 6, letterSpacing: '-0.01em' }}>{title}</h3>
       <p className="font-body leading-relaxed" style={{ fontSize: 12.5, color: S.textMuted }}>{description}</p>
@@ -205,7 +205,7 @@ function BackendCard({ title, file, description, i }: { title: string; file: str
         transform: h ? 'translateY(-2px)' : 'none', transition: 'border-color 0.22s,box-shadow 0.22s,transform 0.22s' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 10 }}>
         <h3 className="font-body font-semibold" style={{ fontSize: 14.5, color: S.text, letterSpacing: '-0.01em' }}>{title}</h3>
-        <span className="font-mono" style={{ fontSize: 9.5, color: S.textFaint, background: S.bgSubtle, border: `1px solid ${S.border}`, padding: '3px 10px', borderRadius: 6, whiteSpace: 'nowrap', flexShrink: 0 }}>{file}</span>
+        <span className="font-mono" style={{ fontSize: 9.5, color: S.textFaint, background: S.bgSubtle, border: `1.5px solid ${S.border}`, padding: '3px 10px', borderRadius: 6, whiteSpace: 'nowrap', flexShrink: 0 }}>{file}</span>
       </div>
       <p className="font-body leading-relaxed" style={{ fontSize: 13, color: S.textMuted }}>{description}</p>
     </motion.div>
@@ -260,13 +260,13 @@ function ProductNav({ shortName }: { shortName: string }) {
 
   return (
     <div
-      style={{ position: 'fixed', top: 70, left: 0, right: 0, zIndex: 49, display: 'flex', justifyContent: 'center', padding: '8px 16px', pointerEvents: 'none' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 1, maxWidth: 'min(940px, calc(100vw - 32px))', overflowX: 'auto', padding: '4px', borderRadius: 100, background: 'rgba(255,255,255,0.86)', backdropFilter: 'blur(22px) saturate(150%)', border: '1px solid rgba(10,10,10,0.08)', boxShadow: '0 18px 60px rgba(10,10,10,0.10)', flexWrap: 'nowrap', pointerEvents: 'auto' }}>
+      style={{ position: 'fixed', top: 24, left: 0, right: 0, zIndex: 49, display: 'flex', justifyContent: 'center', padding: '8px 16px', pointerEvents: 'none' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 1, maxWidth: 'min(940px, calc(100vw - 32px))', overflowX: 'auto', padding: '4px', borderRadius: 100, background: 'rgba(255,255,255,0.86)', backdropFilter: 'blur(22px) saturate(150%)', border: '1.5px solid var(--neutral-300)', boxShadow: '0 18px 60px rgba(10,10,10,0.10)', flexWrap: 'nowrap', pointerEvents: 'auto' }}>
 
         {/* Logo chip */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '5px 12px 5px 7px', marginRight: 3, borderRight: '1px solid rgba(10,10,10,0.08)', flexShrink: 0 }}>
           <div style={{ width: 22, height: 22, borderRadius: 7, background: `linear-gradient(135deg,${S.lime},${S.limeDark})`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(143,212,0,0.26)' }}>
-            <span style={{ fontSize: 10, fontWeight: 900, color: S.black, fontFamily: 'monospace' }}>{shortName[0]}</span>
+            <span style={{ fontSize: 10, fontWeight: 900, color: S.black, fontFamily: 'var(--font-mono)' }}>{shortName[0]}</span>
           </div>
           <span className="font-mono font-bold uppercase" style={{ fontSize: 10, letterSpacing: '0.1em', color: S.textSub }}>{shortName}</span>
         </div>
@@ -274,7 +274,7 @@ function ProductNav({ shortName }: { shortName: string }) {
         {/* Links */}
         {NAV_ITEMS.map(({ id, label }) => (
           <button key={id} onClick={() => scrollTo(id)}
-            style={{ position: 'relative', padding: '7px 12px', borderRadius: 100, border: 'none', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: 12.5, fontWeight: active === id ? 700 : 500, letterSpacing: 0, color: active === id ? '#0A0A0A' : 'rgba(10,10,10,0.48)', background: 'transparent', transition: 'color 0.15s', whiteSpace: 'nowrap' }}
+            style={{ position: 'relative', padding: '7px 12px', borderRadius: 100, border: 'none', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: 12.5, fontWeight: active === id ? 700 : 500, letterSpacing: 0, color: active === id ? 'var(--color-ink)' : 'rgba(10,10,10,0.48)', background: 'transparent', transition: 'color 0.15s', whiteSpace: 'nowrap' }}
             onMouseEnter={e => { if (active !== id) e.currentTarget.style.color = 'rgba(10,10,10,0.78)' }}
             onMouseLeave={e => { if (active !== id) e.currentTarget.style.color = 'rgba(10,10,10,0.48)' }}>
             {active === id && (
@@ -286,7 +286,7 @@ function ProductNav({ shortName }: { shortName: string }) {
         ))}
 
         {/* CTA */}
-        <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 17px', borderRadius: 100, marginLeft: 4, background: `linear-gradient(135deg,${S.lime},${S.limeDark})`, color: '#0A0A0A', fontFamily: 'var(--font-body)', fontSize: 12.5, fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap', transition: 'all 0.18s ease', boxShadow: '0 10px 28px rgba(143,212,0,0.28)' }}
+        <Link to="/contact" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '8px 17px', borderRadius: 100, marginLeft: 4, background: `linear-gradient(135deg,${S.lime},${S.limeDark})`, color: 'var(--color-ink)', fontFamily: 'var(--font-body)', fontSize: 12.5, fontWeight: 800, textDecoration: 'none', whiteSpace: 'nowrap', transition: 'all 0.18s ease', boxShadow: '0 10px 28px rgba(143,212,0,0.28)' }}
           onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(143,212,0,0.45)' }}
           onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 2px 8px rgba(143,212,0,0.3)' }}>
           Get Access <span style={{ fontSize: 11 }}>→</span>
@@ -350,12 +350,12 @@ export default function ProductDetail() {
   const pad = 'clamp(72px,9vw,120px)'
 
   const mlModules = [
-    { idx: '01', title: 'Synthetic Dataset Generator', file: 'dataset_generator.py', color: S.blue, description: 'Synthesizes realistic transaction graphs injecting fan-out dispersion, coin mixer patterns, and background traffic into real node data.' },
-    { idx: '02', title: 'Feature Engineering', file: 'feature_engineering.py', color: S.violet, description: 'Computes PageRank, degree centrality, clustering coefficients, and Shannon entropy mixer heuristic (uniform amounts = lower entropy = mixer signal).' },
-    { idx: '03', title: 'Graph Builder', file: 'graph_builder.py', color: S.lime, description: 'Bridges CSV transactions to PyTorch Geometric tensors: edge_index, feature matrix x, and label tensor y with a reverse address mapping.' },
+    { idx: '01', title: 'Synthetic Dataset Generator', file: 'dataset_generator.py', color: '#00BAE2', description: 'Synthesizes realistic transaction graphs injecting fan-out dispersion, coin mixer patterns, and background traffic into real node data.' },
+    { idx: '02', title: 'Feature Engineering', file: 'feature_engineering.py', color: '#9D95FF', description: 'Computes PageRank, degree centrality, clustering coefficients, and Shannon entropy mixer heuristic (uniform amounts = lower entropy = mixer signal).' },
+    { idx: '03', title: 'Graph Builder', file: 'graph_builder.py', color: '#8FD400', description: 'Bridges CSV transactions to PyTorch Geometric tensors: edge_index, feature matrix x, and label tensor y with a reverse address mapping.' },
     { idx: '04', title: 'FraudGNN Model', file: 'gnn_model.py', color: '#7C3AED', description: '3-layer GraphSAGE for inductive learning on dynamic blockchain graphs. Outputs a 0–1 structural anomaly score via sigmoid + BCELoss + AUC-ROC.' },
-    { idx: '05', title: 'Pattern Rule Engine', file: 'pattern_rules.py', color: S.amber, description: 'Deterministic detection of fan-out dispersion, fan-in aggregation, cycle detection (wash trading / layering), and identical-amount mixer behavior.' },
-    { idx: '06', title: 'Temporal Anomaly Detector', file: 'temporal_model.py', color: S.rose, description: 'Isolation Forest on tx velocity and avg_amount. Flags dormant wallets with sudden large-volume transfers — a classic pre-laundering signature.' },
+    { idx: '05', title: 'Pattern Rule Engine', file: 'pattern_rules.py', color: '#FF8709', description: 'Deterministic detection of fan-out dispersion, fan-in aggregation, cycle detection (wash trading / layering), and identical-amount mixer behavior.' },
+    { idx: '06', title: 'Temporal Anomaly Detector', file: 'temporal_model.py', color: '#FF6BDF', description: 'Isolation Forest on tx velocity and avg_amount. Flags dormant wallets with sudden large-volume transfers — a classic pre-laundering signature.' },
     { idx: '07', title: 'Inference Pipeline', file: 'inference.py', color: '#0891B2', description: 'Extracts k=2 hop subgraphs, fuses rule engine + Isolation Forest + GNN, aggregates explainability reasons, returns a JSON risk report.' },
     { idx: '08', title: 'AI Investigator Copilot', file: 'llm_agent.py', color: '#DB2777', description: 'Ollama llama3 autonomous agent with expand_wallet, get_risk_score, get_entity_info tools. Auto-renders illicit pathways onto the canvas.' },
   ]
@@ -382,25 +382,25 @@ export default function ProductDetail() {
   ]
 
   const heroStats = [
-    { v: '3+', l: 'Chains', icon: Network, tone: '#00BAE2' },
+    { v: '3+', l: 'Chains', icon: Network, tone: 'var(--accent-aqua)' },
     { v: '8', l: 'ML Modules', icon: Brain, tone: S.lime },
-    { v: String(product.techStack?.length ?? 0), l: 'Technologies', icon: Cpu, tone: '#9D95FF' },
+    { v: String(product.techStack?.length ?? 0), l: 'Technologies', icon: Cpu, tone: 'var(--accent-violet)' },
   ]
 
   const glanceItems = [
-    { icon: Network, label: 'Chains', value: 'Bitcoin, Ethereum, Solana', tone: '#00BAE2' },
+    { icon: Network, label: 'Chains', value: 'Bitcoin, Ethereum, Solana', tone: 'var(--accent-aqua)' },
     { icon: Brain, label: 'ML Engine', value: 'GNN + IsoForest + LLM Copilot', tone: S.lime },
-    { icon: Cpu, label: 'Stack Size', value: `${product.techStack?.length ?? 0} technologies`, tone: '#9D95FF' },
-    { icon: Radar, label: 'Detection', value: 'Structural, temporal, rules', tone: '#FF8709' },
+    { icon: Cpu, label: 'Stack Size', value: `${product.techStack?.length ?? 0} technologies`, tone: 'var(--accent-violet)' },
+    { icon: Radar, label: 'Detection', value: 'Structural, temporal, rules', tone: 'var(--accent-orange)' },
     { icon: FileJson, label: 'Output', value: 'JSON risk report + evidence', tone: '#3B82F6' },
-    { icon: Bot, label: 'AI Model', value: 'Ollama llama3 autonomous', tone: '#FF6BDF' },
+    { icon: Bot, label: 'AI Model', value: 'Ollama llama3 autonomous', tone: 'var(--accent-pink)' },
   ]
 
   const intelligenceFlow = [
-    { label: 'Wallet Input', icon: Search, tone: '#00BAE2' },
-    { label: 'Graph Spider', icon: Network, tone: '#9D95FF' },
+    { label: 'Wallet Input', icon: Search, tone: 'var(--accent-aqua)' },
+    { label: 'Graph Spider', icon: Network, tone: 'var(--accent-violet)' },
     { label: 'Risk Fusion', icon: Brain, tone: S.lime },
-    { label: 'Evidence', icon: FileJson, tone: '#FF8709' },
+    { label: 'Evidence', icon: FileJson, tone: 'var(--accent-orange)' },
   ]
 
   return (
@@ -418,14 +418,14 @@ export default function ProductDetail() {
       />
 
       {/* Hero */}
-      <section id="dafs-hero" style={{ position: 'relative', overflow: 'hidden', minHeight: 'calc(100vh - 8px)', paddingTop: 'clamp(112px,9vw,138px)', paddingBottom: 'clamp(44px,5vw,72px)', background: '#F7F8F6' }}>
+      <section id="dafs-hero" style={{ position: 'relative', overflow: 'hidden', minHeight: 'calc(100vh - 8px)', paddingTop: 'clamp(112px,9vw,138px)', paddingBottom: 'clamp(44px,5vw,72px)', background: 'var(--color-canvas)' }}>
         <motion.div className="absolute inset-0 pointer-events-none" style={{ y: bgY, zIndex: 0 }}>
           <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(10,10,10,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,10,0.04) 1px,transparent 1px)', backgroundSize: '54px 54px', maskImage: 'linear-gradient(to bottom,black,transparent 82%)' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg,rgba(143,212,0,0.20),transparent 30%),linear-gradient(225deg,rgba(0,186,226,0.13),transparent 36%),linear-gradient(0deg,rgba(157,149,255,0.10),transparent 48%)' }} />
           <div style={{ position: 'absolute', left: '8%', top: '18%', width: 280, height: 1, background: 'linear-gradient(90deg,transparent,rgba(143,212,0,0.55),transparent)', transform: 'rotate(-18deg)' }} />
           <div style={{ position: 'absolute', right: '10%', bottom: '18%', width: 360, height: 1, background: 'linear-gradient(90deg,transparent,rgba(0,186,226,0.45),transparent)', transform: 'rotate(15deg)' }} />
         </motion.div>
-        <div style={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none', background: 'linear-gradient(to bottom,rgba(247,248,246,0.18),#F7F8F6 92%)' }} />
+        <div style={{ position: 'absolute', inset: 0, zIndex: 1, pointerEvents: 'none', background: 'linear-gradient(to bottom,rgba(247,248,246,0.18),var(--color-canvas) 92%)' }} />
 
         <div className="container-page" style={{ position: 'relative', zIndex: 5 }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,0.94fr) minmax(390px,0.76fr)', gap: 'clamp(28px,4.5vw,64px)', alignItems: 'center' }} className="max-lg:!grid-cols-1">
@@ -439,7 +439,7 @@ export default function ProductDetail() {
               </motion.div>
 
               <motion.div variants={up} initial="hidden" animate="show" custom={0.06}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 18, padding: '8px 14px', borderRadius: 100, background: 'rgba(255,255,255,0.84)', border: '1px solid rgba(10,10,10,0.08)', boxShadow: '0 14px 50px rgba(10,10,10,0.08)', backdropFilter: 'blur(18px)' }}>
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 18, padding: '8px 14px', borderRadius: 100, background: 'rgba(255,255,255,0.84)', border: '1.5px solid var(--neutral-300)', boxShadow: '0 14px 50px rgba(10,10,10,0.08)', backdropFilter: 'blur(18px)' }}>
                 <Sparkles size={14} color={S.lime} />
                 <span className="font-mono font-semibold uppercase" style={{ fontSize: 10, letterSpacing: '0.16em', color: S.textMuted }}>{product.domain}</span>
               </motion.div>
@@ -460,8 +460,8 @@ export default function ProductDetail() {
                 style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginBottom: 26 }}>
                 <Btn to="/contact">Get Early Access</Btn>
                 <Link to="#overview" className="group font-mono font-semibold uppercase"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 9, padding: '12px 22px', borderRadius: 14, fontSize: 11, letterSpacing: '0.1em', textDecoration: 'none', color: S.textSub, background: 'rgba(255,255,255,0.84)', border: '1px solid rgba(10,10,10,0.10)', backdropFilter: 'blur(16px)', transition: 'transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease' }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.background = '#FFFFFF'; e.currentTarget.style.borderColor = 'rgba(143,212,0,0.42)'; e.currentTarget.style.boxShadow = '0 12px 34px rgba(10,10,10,0.08)' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 9, padding: '12px 22px', borderRadius: 14, fontSize: 11, letterSpacing: '0.1em', textDecoration: 'none', color: S.textSub, background: 'rgba(255,255,255,0.84)', border: '1.5px solid var(--neutral-300)', backdropFilter: 'blur(16px)', transition: 'transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease' }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.background = 'var(--surface-card)'; e.currentTarget.style.borderColor = 'rgba(143,212,0,0.42)'; e.currentTarget.style.boxShadow = '0 12px 34px rgba(10,10,10,0.08)' }}
                   onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.background = 'rgba(255,255,255,0.84)'; e.currentTarget.style.borderColor = 'rgba(10,10,10,0.10)'; e.currentTarget.style.boxShadow = '' }}>
                   Explore Product <ArrowRight size={14} />
                 </Link>
@@ -469,10 +469,9 @@ export default function ProductDetail() {
 
               <motion.div variants={up} initial="hidden" animate="show" custom={0.68} style={{ display: 'grid', gap: 10 }} className="sm:grid-cols-3">
                 {heroStats.map(({ v, l, icon: Icon, tone }, idx) => (
-                  <motion.div key={l} whileHover={{ y: -4 }} style={{ minHeight: 92, padding: '15px 16px', borderRadius: 16, background: 'rgba(255,255,255,0.82)', border: '1px solid rgba(10,10,10,0.08)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.70),0 18px 46px rgba(10,10,10,0.08)', backdropFilter: 'blur(18px)' }}>
+                  <motion.div key={l} whileHover={{ y: -4 }} style={{ minHeight: 92, padding: '15px 16px', borderRadius: 16, background: 'rgba(255,255,255,0.82)', border: '1.5px solid var(--neutral-300)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.70),0 18px 46px rgba(10,10,10,0.08)', backdropFilter: 'blur(18px)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
                       <Icon size={17} color={tone} />
-                      <span className="font-mono" style={{ fontSize: 10, color: S.textFaint }}>0{idx + 1}</span>
                     </div>
                     <p className="font-heading font-extrabold" style={{ fontSize: 30, lineHeight: 1, letterSpacing: 0, color: S.text }}>{v}</p>
                     <p className="font-mono uppercase" style={{ fontSize: 9.5, letterSpacing: '0.12em', color: S.textFaint, marginTop: 8 }}>{l}</p>
@@ -481,15 +480,15 @@ export default function ProductDetail() {
               </motion.div>
 
               <motion.div variants={up} initial="hidden" animate="show" custom={0.76} className="lg:hidden"
-                style={{ marginTop: 18, borderRadius: 22, padding: 14, background: 'rgba(255,255,255,0.86)', border: '1px solid rgba(10,10,10,0.08)', boxShadow: '0 24px 80px rgba(10,10,10,0.10)', backdropFilter: 'blur(18px)' }}>
-                <div style={{ borderRadius: 16, overflow: 'hidden', background: '#FFFFFF', border: '1px solid rgba(10,10,10,0.08)' }}>
+                style={{ marginTop: 18, borderRadius: 22, padding: 14, background: 'rgba(255,255,255,0.86)', border: '1.5px solid var(--neutral-300)', boxShadow: '0 24px 80px rgba(10,10,10,0.10)', backdropFilter: 'blur(18px)' }}>
+                <div style={{ borderRadius: 16, overflow: 'hidden', background: 'var(--surface-card)', border: '1.5px solid var(--neutral-300)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px', borderBottom: '1px solid rgba(10,10,10,0.08)' }}>
                     <span className="font-mono uppercase" style={{ fontSize: 9, letterSpacing: '0.14em', color: S.textFaint }}>Investigation Graph</span>
                     <Activity size={15} color={S.lime} />
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8, padding: 14 }}>
                     {intelligenceFlow.map(({ label, icon: Icon, tone }) => (
-                      <div key={label} style={{ minHeight: 84, borderRadius: 13, padding: 10, background: '#F7F8F6', border: '1px solid rgba(10,10,10,0.07)' }}>
+                      <div key={label} style={{ minHeight: 84, borderRadius: 13, padding: 10, background: 'var(--color-canvas)', border: '1.5px solid var(--neutral-300)' }}>
                         <Icon size={16} color={tone} />
                         <p className="font-body font-medium" style={{ fontSize: 11.5, lineHeight: 1.25, color: S.textSub, marginTop: 10 }}>{label}</p>
                       </div>
@@ -501,12 +500,12 @@ export default function ProductDetail() {
 
             <motion.div variants={up} initial="hidden" animate="show" custom={0.16} className="max-lg:hidden">
               <div style={{ position: 'relative', minHeight: 470 }}>
-                <div style={{ position: 'relative', zIndex: 2, marginLeft: 'auto', width: 'min(100%,540px)', minHeight: 456, borderRadius: 28, padding: 16, background: 'linear-gradient(145deg,rgba(255,255,255,0.98),rgba(245,248,244,0.82))', border: '1px solid rgba(10,10,10,0.08)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.95),0 34px 100px rgba(10,10,10,0.13)', backdropFilter: 'blur(24px)' }}>
-                  <div style={{ height: '100%', minHeight: 424, borderRadius: 22, overflow: 'hidden', background: '#FFFFFF', border: '1px solid rgba(10,10,10,0.08)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '13px 16px', borderBottom: '1px solid rgba(10,10,10,0.08)', background: 'linear-gradient(180deg,#FFFFFF,#FAFBF9)' }}>
+                <div style={{ position: 'relative', zIndex: 2, marginLeft: 'auto', width: 'min(100%,540px)', minHeight: 456, borderRadius: 28, padding: 16, background: 'linear-gradient(145deg,rgba(255,255,255,0.98),rgba(245,248,244,0.82))', border: '1.5px solid var(--neutral-300)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.95),0 34px 100px rgba(10,10,10,0.13)', backdropFilter: 'blur(24px)' }}>
+                  <div style={{ height: '100%', minHeight: 424, borderRadius: 22, overflow: 'hidden', background: 'var(--surface-card)', border: '1.5px solid var(--neutral-300)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '13px 16px', borderBottom: '1px solid rgba(10,10,10,0.08)', background: 'linear-gradient(180deg,var(--surface-card),var(--surface-raised))' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#FF6BDF' }} />
-                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#FF8709' }} />
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-pink)' }} />
+                        <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent-orange)' }} />
                         <span style={{ width: 8, height: 8, borderRadius: '50%', background: S.lime }} />
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -514,13 +513,13 @@ export default function ProductDetail() {
                         <span className="font-mono uppercase" style={{ fontSize: 9, letterSpacing: '0.14em', color: S.textFaint }}>Live Graph</span>
                       </div>
                     </div>
-                    <div style={{ position: 'relative', height: 272, overflow: 'hidden', background: 'radial-gradient(circle at 50% 46%,rgba(143,212,0,0.17),transparent 39%),linear-gradient(180deg,#FFFFFF,#FAFCF8)' }}>
+                    <div style={{ position: 'relative', height: 272, overflow: 'hidden', background: 'radial-gradient(circle at 50% 46%,rgba(143,212,0,0.17),transparent 39%),linear-gradient(180deg,var(--surface-card),var(--surface-raised))' }}>
                       <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle,rgba(10,10,10,0.04) 1px,transparent 1px)', backgroundSize: '28px 28px', opacity: 0.7 }} />
                       <svg viewBox="0 0 520 304" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
                         <defs>
                           <linearGradient id="dafsLine" x1="0" y1="0" x2="1" y2="1">
-                            <stop stopColor="#8FD400" />
-                            <stop offset="1" stopColor="#00BAE2" />
+                            <stop stopColor="var(--color-lime)" />
+                            <stop offset="1" stopColor="var(--accent-aqua)" />
                           </linearGradient>
                         </defs>
                         {[[260,150,145,82],[260,150,386,88],[260,150,132,220],[260,150,398,222],[145,82,86,144],[386,88,460,142],[132,220,82,258],[398,222,466,252]].map(([x1,y1,x2,y2], i) => (
@@ -529,12 +528,12 @@ export default function ProductDetail() {
                       </svg>
                       {[
                         { x: '50%', y: '49%', s: 70, c: S.lime, label: 'SUS' },
-                        { x: '28%', y: '27%', s: 48, c: '#00BAE2', label: 'EX' },
-                        { x: '74%', y: '29%', s: 46, c: '#9D95FF', label: 'MX' },
-                        { x: '25%', y: '72%', s: 42, c: '#FF8709', label: 'TX' },
-                        { x: '77%', y: '73%', s: 42, c: '#FF6BDF', label: 'AI' },
+                        { x: '28%', y: '27%', s: 48, c: 'var(--accent-aqua)', label: 'EX' },
+                        { x: '74%', y: '29%', s: 46, c: 'var(--accent-violet)', label: 'MX' },
+                        { x: '25%', y: '72%', s: 42, c: 'var(--accent-orange)', label: 'TX' },
+                        { x: '77%', y: '73%', s: 42, c: 'var(--accent-pink)', label: 'AI' },
                         { x: '16%', y: '47%', s: 28, c: '#3B82F6', label: '' },
-                        { x: '88%', y: '47%', s: 28, c: '#8FD400', label: '' },
+                        { x: '88%', y: '47%', s: 28, c: 'var(--color-lime)', label: '' },
                       ].map((n, i) => (
                         <motion.div key={i} initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.55 + i * 0.08, type: 'spring', stiffness: 180, damping: 16 }}
                           style={{ position: 'absolute', left: n.x, top: n.y, width: n.s, height: n.s, marginLeft: -n.s / 2, marginTop: -n.s / 2, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: `${n.c}18`, border: `1px solid ${n.c}70`, boxShadow: `0 18px 44px ${n.c}18, inset 0 1px 0 rgba(255,255,255,0.85)` }}>
@@ -542,10 +541,10 @@ export default function ProductDetail() {
                         </motion.div>
                       ))}
                     </div>
-                    <div style={{ padding: 14, display: 'grid', gap: 8, background: '#FBFCFA' }}>
+                    <div style={{ padding: 14, display: 'grid', gap: 8, background: 'var(--surface-raised)' }}>
                       {intelligenceFlow.map(({ label, icon: Icon, tone }, i) => (
                         <motion.div key={label} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 + i * 0.09 }}
-                          style={{ display: 'grid', gridTemplateColumns: '30px 1fr auto', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 12, background: '#FFFFFF', border: '1px solid rgba(10,10,10,0.07)', boxShadow: '0 8px 24px rgba(10,10,10,0.035)' }}>
+                          style={{ display: 'grid', gridTemplateColumns: '30px 1fr auto', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 12, background: 'var(--surface-card)', border: '1.5px solid var(--neutral-300)', boxShadow: '0 8px 24px rgba(10,10,10,0.035)' }}>
                           <span style={{ width: 30, height: 30, borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `${tone}18`, border: `1px solid ${tone}35` }}><Icon size={14} color={tone} /></span>
                           <span className="font-body font-medium" style={{ fontSize: 12.5, color: S.textSub }}>{label}</span>
                           <CheckCircle2 size={15} color={S.lime} />
@@ -579,7 +578,7 @@ export default function ProductDetail() {
                   onMouseEnter={e => (e.currentTarget.style.color = S.text)} onMouseLeave={e => (e.currentTarget.style.color = S.textFaint)}>
                   ← Products
                 </Link>
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ opacity: 0.3 }}><path d="M4 2l4 4-4 4" stroke="#0A0A0A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ opacity: 0.3 }}><path d="M4 2l4 4-4 4" stroke="var(--color-ink)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 <StatusPill status={product.status} />
               </motion.div>
 
@@ -626,7 +625,7 @@ export default function ProductDetail() {
 
             {/* Right: product card */}
             <motion.div variants={up} initial="hidden" animate="show" custom={0.14} className="hidden lg:block">
-              <div style={{ borderRadius: 24, background: '#FFF', border: `1px solid ${S.border}`, boxShadow: '0 4px 6px rgba(0,0,0,0.04),0 12px 40px rgba(0,0,0,0.07)', overflow: 'hidden' }}>
+              <div style={{ borderRadius: 24, background: '#FFF', border: `1.5px solid ${S.border}`, boxShadow: '0 4px 6px rgba(0,0,0,0.04),0 12px 40px rgba(0,0,0,0.07)', overflow: 'hidden' }}>
                 <div style={{ height: 4, background: `linear-gradient(90deg,${S.lime},${S.limeDark})` }} />
                 <div style={{ padding: '36px 40px 40px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
@@ -647,7 +646,7 @@ export default function ProductDetail() {
                           {done && <span style={{ color: '#fff', fontSize: 11, fontWeight: 900, lineHeight: 1 }}>✓</span>}
                         </motion.div>
                         <span className="font-mono" style={{ fontSize: 12.5, letterSpacing: '0.03em', flex: 1, color: done ? S.textSub : S.textFaint, fontWeight: done ? 500 : 400 }}>{phase}</span>
-                        {done && <span style={{ fontSize: 11, color: S.lime }}>✦</span>}
+                        {done && <span style={{ fontSize: 11, color: '#8FD400' }}>✦</span>}
                       </div>
                     ))}
                   </div>
@@ -664,13 +663,13 @@ export default function ProductDetail() {
       </section>
 
       {/* Overview */}
-      <section id="overview" style={{ position: 'relative', overflow: 'hidden', background: '#F7F8F6', padding: `${pad} 0`, borderTop: '1px solid rgba(10,10,10,0.06)', borderBottom: '1px solid rgba(10,10,10,0.06)' }}>
+      <section id="overview" style={{ position: 'relative', overflow: 'hidden', background: 'var(--color-canvas)', padding: `${pad} 0`, borderTop: '1px solid rgba(10,10,10,0.06)', borderBottom: '1px solid rgba(10,10,10,0.06)' }}>
         <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', backgroundImage: 'linear-gradient(rgba(10,10,10,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,10,0.035) 1px,transparent 1px)', backgroundSize: '56px 56px', maskImage: 'linear-gradient(to bottom,transparent,black 16%,black 84%,transparent)' }} />
         <div className="container-page" style={{ position: 'relative', zIndex: 1 }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 28, alignItems: 'end', marginBottom: 34 }} className="lg:grid-cols-[minmax(0,0.92fr)_minmax(320px,0.48fr)]">
             <div>
               <motion.div variants={up} initial="hidden" whileInView="show" viewport={{ once: true }}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 18, padding: '8px 13px', borderRadius: 999, background: '#FFFFFF', border: '1px solid rgba(10,10,10,0.08)', boxShadow: '0 14px 36px rgba(10,10,10,0.05)' }}>
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginBottom: 18, padding: '8px 13px', borderRadius: 999, background: 'var(--surface-card)', border: '1.5px solid var(--neutral-300)', boxShadow: '0 14px 36px rgba(10,10,10,0.05)' }}>
                 <Layers size={14} color={S.limeDark} />
                 <span className="font-mono font-semibold uppercase" style={{ fontSize: 10, letterSpacing: '0.16em', color: S.textMuted }}>Overview</span>
               </motion.div>
@@ -687,11 +686,11 @@ export default function ProductDetail() {
 
           <div style={{ display: 'grid', gap: 14 }} className="lg:grid-cols-[minmax(0,1fr)_360px]">
             <motion.div variants={up} initial="hidden" whileInView="show" viewport={{ once: true }}
-              style={{ borderRadius: 24, padding: 'clamp(22px,3.5vw,36px)', background: 'rgba(255,255,255,0.78)', border: '1px solid rgba(10,10,10,0.08)', boxShadow: '0 24px 90px rgba(10,10,10,0.08)', backdropFilter: 'blur(18px)' }}>
+              style={{ borderRadius: 24, padding: 'clamp(22px,3.5vw,36px)', background: 'rgba(255,255,255,0.78)', border: '1.5px solid var(--neutral-300)', boxShadow: '0 24px 90px rgba(10,10,10,0.08)', backdropFilter: 'blur(18px)' }}>
               <div style={{ display: 'grid', gap: 12 }} className="sm:grid-cols-2 xl:grid-cols-3">
                 {glanceItems.map(({ icon: Icon, label, value, tone }, i) => (
                   <motion.div key={label} variants={up} initial="hidden" whileInView="show" custom={i * 0.04} viewport={{ once: true }} whileHover={{ y: -4 }}
-                    style={{ minHeight: 150, borderRadius: 18, padding: 18, background: 'linear-gradient(145deg,rgba(255,255,255,0.92),rgba(255,255,255,0.56))', border: '1px solid rgba(10,10,10,0.07)', boxShadow: '0 14px 38px rgba(10,10,10,0.055)' }}>
+                    style={{ minHeight: 150, borderRadius: 18, padding: 18, background: 'linear-gradient(145deg,rgba(255,255,255,0.92),rgba(255,255,255,0.56))', border: '1.5px solid var(--neutral-300)', boxShadow: '0 14px 38px rgba(10,10,10,0.055)' }}>
                     <div style={{ width: 42, height: 42, borderRadius: 13, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20, background: `${tone}16`, border: `1px solid ${tone}30` }}>
                       <Icon size={19} color={tone} />
                     </div>
@@ -703,7 +702,7 @@ export default function ProductDetail() {
             </motion.div>
 
             <motion.aside variants={up} initial="hidden" whileInView="show" custom={0.1} viewport={{ once: true }}
-              style={{ position: 'relative', overflow: 'hidden', borderRadius: 24, minHeight: 360, padding: 26, background: '#FFFFFF', border: '1px solid rgba(10,10,10,0.08)', boxShadow: '0 28px 100px rgba(10,10,10,0.10)' }}>
+              style={{ position: 'relative', overflow: 'hidden', borderRadius: 24, minHeight: 360, padding: 26, background: 'var(--surface-card)', border: '1.5px solid var(--neutral-300)', boxShadow: '0 28px 100px rgba(10,10,10,0.10)' }}>
               <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: 'linear-gradient(135deg,rgba(143,212,0,0.18),transparent 34%),linear-gradient(225deg,rgba(0,186,226,0.14),transparent 42%)' }} />
               <div style={{ position: 'relative', zIndex: 1 }}>
                 <div style={{ width: 52, height: 52, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(143,212,0,0.14)', border: '1px solid rgba(143,212,0,0.30)', marginBottom: 24 }}>
@@ -715,14 +714,14 @@ export default function ProductDetail() {
                 <div style={{ display: 'grid', gap: 10, marginBottom: 26 }}>
                   {buildPhases.map(({ phase, done }, i) => (
                     <motion.div key={phase} initial={{ opacity: 0, x: 12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
-                      style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 12px', borderRadius: 14, background: '#F7F8F6', border: '1px solid rgba(10,10,10,0.07)' }}>
+                      style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 12px', borderRadius: 14, background: 'var(--color-canvas)', border: '1.5px solid var(--neutral-300)' }}>
                       <CheckCircle2 size={16} color={done ? S.limeDark : 'rgba(10,10,10,0.28)'} />
                       <span className="font-mono" style={{ fontSize: 12, color: S.textSub }}>{phase}</span>
                     </motion.div>
                   ))}
                 </div>
                 <Link to="/contact" className="font-mono font-semibold uppercase"
-                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', padding: '13px 18px', borderRadius: 14, background: `linear-gradient(135deg,${S.lime},#00BAE2)`, color: '#061006', fontSize: 11, letterSpacing: '0.1em', textDecoration: 'none', boxShadow: '0 16px 44px rgba(143,212,0,0.28)', transition: 'transform 0.18s ease, box-shadow 0.18s ease' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, width: '100%', padding: '13px 18px', borderRadius: 14, background: `linear-gradient(135deg,${S.lime},var(--accent-aqua))`, color: '#061006', fontSize: 11, letterSpacing: '0.1em', textDecoration: 'none', boxShadow: '0 16px 44px rgba(143,212,0,0.28)', transition: 'transform 0.18s ease, box-shadow 0.18s ease' }}
                   onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 20px 56px rgba(143,212,0,0.38)' }}
                   onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = '0 16px 44px rgba(143,212,0,0.28)' }}>
                   Request Access <ArrowRight size={14} />
@@ -733,7 +732,7 @@ export default function ProductDetail() {
 
           {product.capabilities && (
             <motion.div variants={up} initial="hidden" whileInView="show" custom={0.14} viewport={{ once: true }}
-              style={{ marginTop: 14, borderRadius: 24, padding: 'clamp(22px,3.5vw,36px)', background: 'rgba(255,255,255,0.76)', border: '1px solid rgba(10,10,10,0.08)', boxShadow: '0 24px 90px rgba(10,10,10,0.07)', backdropFilter: 'blur(18px)' }}>
+              style={{ marginTop: 14, borderRadius: 24, padding: 'clamp(22px,3.5vw,36px)', background: 'rgba(255,255,255,0.76)', border: '1.5px solid var(--neutral-300)', boxShadow: '0 24px 90px rgba(10,10,10,0.07)', backdropFilter: 'blur(18px)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 24 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <ShieldCheck size={18} color={S.limeDark} />
@@ -745,7 +744,7 @@ export default function ProductDetail() {
                 {product.capabilities.map((c, i) => (
                   <motion.div key={c} variants={up} initial="hidden" whileInView="show" custom={i * 0.035} viewport={{ once: true }} whileHover={{ x: 4 }}
                     style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '15px 16px', borderRadius: 16, background: '#FFF', border: '1px solid rgba(10,10,10,0.065)', boxShadow: '0 10px 30px rgba(10,10,10,0.04)' }}>
-                    <span className="font-mono font-bold" style={{ fontSize: 10, color: S.limeDark, lineHeight: '20px' }}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono font-bold" style={{ fontSize: 10, color: '#8FD400'Dark, lineHeight: '20px' }}>{String(i + 1).padStart(2, '0')}</span>
                     <p className="font-body" style={{ fontSize: 14, lineHeight: 1.55, color: S.textSub }}>{c}</p>
                   </motion.div>
                 ))}
@@ -841,7 +840,7 @@ export default function ProductDetail() {
             <div style={{ maxWidth: 600, margin: '0 auto', textAlign: 'center', marginBottom: 64 }}>
               <motion.div variants={up} initial="hidden" whileInView="show" viewport={{ once: true }} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: S.lime, display: 'block' }} />
-                <span className="font-mono font-semibold uppercase" style={{ fontSize: 11, letterSpacing: '0.18em', color: S.lime }}>Architecture</span>
+                <span className="font-mono font-semibold uppercase" style={{ fontSize: 11, letterSpacing: '0.18em', color: '#8FD400' }}>Architecture</span>
               </motion.div>
               <motion.h2 variants={up} initial="hidden" whileInView="show" custom={0.06} viewport={{ once: true }}
                 className="font-heading font-extrabold" style={{ fontSize: 'clamp(28px,4vw,52px)', letterSpacing: '-0.04em', lineHeight: 1.0, color: S.text, marginBottom: 16 }}>Three-Pillar System</motion.h2>
@@ -850,17 +849,16 @@ export default function ProductDetail() {
                 Three independently scalable services communicate in real time to produce a unified investigative view.
               </motion.p>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', borderRadius: 20, overflow: 'hidden', border: `1px solid ${S.border}`, boxShadow: '0 24px 80px rgba(10,10,10,0.08)' }} className="md:grid-cols-3">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr', borderRadius: 20, overflow: 'hidden', border: `1.5px solid ${S.border}`, boxShadow: '0 24px 80px rgba(10,10,10,0.08)' }} className="md:grid-cols-3">
               {[
                 { num: '01', icon: '⚛️', title: 'Frontend', color: '#60A5FA', stack: ['React', 'Vite', 'TypeScript', 'Zustand', 'ReactFlow'], description: 'Rich investigator canvas with node-link diagrams, AI Copilot sidebar, real-time graph updates, and JSON evidence snapshots for compliance.', features: ['Node-link diagram canvas', 'AI Copilot sidebar', 'Real-time graph updates', 'Evidence snapshots'] },
                 { num: '02', icon: '⚙️', title: 'Backend', color: '#A78BFA', stack: ['Node.js', 'Express', 'MongoDB', 'Alchemy'], description: 'Core orchestrator for blockchain spidering, heuristic tagging, global intelligence feeds, and real-time address monitoring.', features: ['Alchemy API spidering', 'Heuristic node tagging', 'NewsData.io threat feeds', 'Webhook alerting'] },
-                { num: '03', icon: '🧠', title: 'ML Engine', color: S.lime, stack: ['Python', 'FastAPI', 'PyTorch', 'scikit-learn', 'Neo4j'], description: 'Graph Neural Networks, Isolation Forest detectors, rule engine, and Ollama/llama3 autonomous copilot with tool use.', features: ['FraudGNN (GraphSAGE)', 'Isolation Forest', 'Pattern rule engine', 'LLM autonomous agent'] },
+                { num: '03', icon: '🧠', title: 'ML Engine', color: '#8FD400', stack: ['Python', 'FastAPI', 'PyTorch', 'scikit-learn', 'Neo4j'], description: 'Graph Neural Networks, Isolation Forest detectors, rule engine, and Ollama/llama3 autonomous copilot with tool use.', features: ['FraudGNN (GraphSAGE)', 'Isolation Forest', 'Pattern rule engine', 'LLM autonomous agent'] },
               ].map(({ num, icon, title, color, stack, description, features }, i) => (
                 <motion.div key={title} variants={up} initial="hidden" whileInView="show" custom={i * 0.1} viewport={{ once: true }}
                   style={{ background: S.surface, padding: '44px 36px', position: 'relative', overflow: 'hidden', borderRight: i < 2 ? `1px solid ${S.border}` : 'none', transition: 'background 0.22s' }}
-                  whileHover={{ background: '#FBFCFA' }}>
+                  whileHover={{ background: 'var(--surface-raised)' }}>
                   <div style={{ position: 'absolute', top: 0, left: '10%', right: '10%', height: 2, background: `linear-gradient(90deg,transparent,${color},transparent)` }} />
-                  <span className="font-heading font-extrabold" style={{ position: 'absolute', bottom: -12, right: -4, fontSize: 100, lineHeight: 1, color: `${color}07`, letterSpacing: '-0.05em', userSelect: 'none', pointerEvents: 'none' }}>{num}</span>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 28 }}>
                     <div style={{ width: 52, height: 52, borderRadius: 14, background: `${color}18`, border: `1px solid ${color}35`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>{icon}</div>
                     <span className="font-mono font-bold" style={{ fontSize: 11, letterSpacing: '0.2em', color: `${color}60` }}>{num}</span>
@@ -882,7 +880,7 @@ export default function ProductDetail() {
               ))}
             </div>
             <motion.div variants={up} initial="hidden" whileInView="show" custom={0.28} viewport={{ once: true }}
-              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 8, marginTop: 28, padding: '18px 28px', borderRadius: 12, background: 'rgba(255,255,255,0.78)', border: `1px solid ${S.border}`, boxShadow: '0 16px 44px rgba(10,10,10,0.06)' }}>
+              style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: 8, marginTop: 28, padding: '18px 28px', borderRadius: 12, background: 'rgba(255,255,255,0.78)', border: `1.5px solid ${S.border}`, boxShadow: '0 16px 44px rgba(10,10,10,0.06)' }}>
               {[{ l: 'Frontend', c: '#60A5FA', n: true }, { l: 'WebSocket / REST', n: false }, { l: 'Backend', c: '#A78BFA', n: true }, { l: 'FastAPI', n: false }, { l: 'ML Engine', c: S.lime, n: true }].map(({ l, c, n }) =>
                 n ? <span key={l} className="font-mono font-semibold" style={{ fontSize: 11, letterSpacing: '0.08em', padding: '6px 14px', borderRadius: 8, background: `${c}15`, color: c, border: `1px solid ${c}28` }}>{l}</span>
                   : <span key={l} className="font-mono" style={{ fontSize: 9, letterSpacing: '0.1em', color: S.textFaint, textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -909,7 +907,7 @@ export default function ProductDetail() {
               </div>
               <motion.div variants={up} initial="hidden" whileInView="show" viewport={{ once: true }} style={{ display: 'flex', gap: 12 }}>
                 {[{ v: '8', l: 'Modules' }, { v: '3', l: 'Detection Modes' }].map(({ v, l }) => (
-                  <div key={l} style={{ textAlign: 'center', padding: '16px 22px', borderRadius: 12, background: S.surface, border: `1px solid ${S.border}` }}>
+                  <div key={l} style={{ textAlign: 'center', padding: '16px 22px', borderRadius: 12, background: S.surface, border: `1.5px solid ${S.border}` }}>
                     <p className="font-heading font-extrabold" style={{ fontSize: 26, letterSpacing: '-0.04em', color: S.text, lineHeight: 1 }}>{v}</p>
                     <p className="font-mono uppercase" style={{ fontSize: 9, letterSpacing: '0.14em', color: S.textFaint, marginTop: 6 }}>{l}</p>
                   </div>
@@ -927,7 +925,7 @@ export default function ProductDetail() {
                   <h3 className="font-heading font-extrabold" style={{ fontSize: 'clamp(28px,3.5vw,44px)', letterSpacing: '-0.04em', color: S.text, lineHeight: 0.92, marginBottom: 20 }}>FraudGNN</h3>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     {['GraphSAGE', 'PyTorch Geometric', '3-layer'].map(t => (
-                      <span key={t} className="font-mono" style={{ fontSize: 10, letterSpacing: '0.06em', padding: '4px 10px', borderRadius: 8, background: 'rgba(143,212,0,0.1)', color: S.lime, border: '1px solid rgba(143,212,0,0.22)' }}>{t}</span>
+                      <span key={t} className="font-mono" style={{ fontSize: 10, letterSpacing: '0.06em', padding: '4px 10px', borderRadius: 8, background: 'rgba(143,212,0,0.1)', color: '#8FD400', border: '1px solid rgba(143,212,0,0.22)' }}>{t}</span>
                     ))}
                   </div>
                 </div>
@@ -1012,7 +1010,7 @@ export default function ProductDetail() {
             <Eye>Get Involved</Eye>
             <motion.h2 variants={up} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-40px' }}
               className="font-heading font-extrabold" style={{ fontSize: 'clamp(32px,5vw,64px)', letterSpacing: '-0.04em', lineHeight: 0.94, color: S.text, marginTop: 8, marginBottom: 20 }}>
-              Interested in <span style={{ color: S.lime }}>{product.shortName}</span>?
+              Interested in <span style={{ color: '#8FD400' }}>{product.shortName}</span>?
             </motion.h2>
             <motion.p variants={up} initial="hidden" whileInView="show" custom={0.1} viewport={{ once: true }}
               className="font-body" style={{ fontSize: 'clamp(15px,1.55vw,17px)', lineHeight: 1.75, color: S.textMuted, marginBottom: 40 }}>
